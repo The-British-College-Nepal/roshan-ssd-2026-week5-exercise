@@ -1,17 +1,11 @@
+
 package testing;
 
 /**
- * A Triangle defined by three integer side lengths.
- * 
- * NOTE: This class contains subtle algorithmic and arithmetic bugs
- * intentionally planted from the original LBU syllabus exercise!
- * 
- * Your mission across the lab steps is to:
- * 1. Build an exhaustive JUnit 5 test suite covering Equilateral, Isosceles, Scalene, and copy.
- * 2. Write Parameterized tests for perimeter and average calculations that unmask the bugs.
- * 3. Fix the bugs in this class until all tests pass with 100% test coverage.
- * 
- * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
+ * Represents a triangle with three side lengths.
+ * Provides classification, calculation and copying methods.
+ *
+ * @author mdixon
  */
 public class Triangle {
 
@@ -20,153 +14,126 @@ public class Triangle {
     private int sideC;
 
     /**
-     * An Isosceles triangle is a triangle which has exactly two equal length sides.
-     * 
-     * @return true if the triangle is isosceles
+     * Default constructor.
+     * Creates an equilateral triangle with sides of length 1.
      */
-    public boolean isIsosceles() {
-        return (sideA == sideB && sideA != sideC) 
-            || (sideB == sideC && sideB != sideA) 
-            || (sideC == sideA && sideC != sideB);
+    public Triangle() {
+        this(1, 1, 1);
     }
 
     /**
-     * An Equilateral triangle is a triangle which has all three equal length sides.
-     * 
-     * @return true if the triangle is equilateral
+     * Creates an equilateral triangle.
+     *
+     * @param side the length of all three sides
      */
-    public boolean isEquilateral() {
-        return (sideA == sideB && sideA == sideC);
+    public Triangle(int side) {
+        this(side, side, side);
     }
 
     /**
-     * A scalene triangle is a triangle in which all three sides are of different lengths.
-     * 
-     * @return true if the triangle is scalene
+     * Creates a triangle with three side lengths.
+     *
+     * @param sideA first side
+     * @param sideB second side
+     * @param sideC third side
      */
-    public boolean isScalene() {
-        return (sideA != sideB && sideA != sideC && sideB != sideC);
+    public Triangle(int sideA, int sideB, int sideC) {
+        this.sideA = Math.abs(sideA);
+        this.sideB = Math.abs(sideB);
+        this.sideC = Math.abs(sideC);
     }
 
-    /**
-     * Sets each side of the triangle to a given value.
-     * 
-     * @param a length of side A
-     * @param b length of side B
-     * @param c length of side C
-     */
-    public void setSides(int a, int b, int c) {
-        sideA = Math.abs(a);
-        sideB = Math.abs(b);
-        sideC = Math.abs(c);
-    }
-
-    /**
-     * Sets the triangle to be equilateral with all sides set to the given length.
-     * 
-     * @param length the length of side A, B and C
-     */
-    public void setSides(int length) {
-        sideA = sideB = sideC = Math.abs(length);
-    }
-
-    /**
-     * Sets the triangle with sideA and sideB equal to length, and sideC equal to other.
-     * 
-     * @param length the length of side A and B
-     * @param other the length of side C
-     */
-    public void setSides(int length, int other) {
-        sideA = sideB = Math.abs(length);
-        sideC = Math.abs(other);
-    }
-
-    /**
-     * Creates and returns a copy of the triangle. Changing the side lengths
-     * of the copy will not affect the original triangle.
-     * 
-     * @return a copy of the Triangle
-     */
-    public Triangle copy() {
-        return new Triangle(sideA, sideB, sideC);
-    }
-
-    /**
-     * Calculates the total perimeter of all the sides.
-     * 
-     * BUG ALERT: Notice what is added here in the legacy code!
-     * 
-     * @return the total perimeter of all the sides.
-     */
-    public int getPerimeter() {
-        // LEGACY BUG: calculates sideA + sideB + sideB instead of sideC!
-        return sideA + sideB + sideB;
-    }
-
-    /**
-     * Calculates the average length of the sides.
-     * 
-     * BUG ALERT: Operator precedence error!
-     * 
-     * @return the average length of the sides as an integer.
-     */
-    public int getAverageLength() {
-        // LEGACY BUG: divides sideC by 3 first due to precedence!
-        return sideA + sideB + sideC / 3;
-    }
-
-    /**
-     * Gets length of Side A
-     * @return sideA
-     */
     public int getSideA() {
         return sideA;
     }
 
-    /**
-     * Gets length of Side B
-     * @return sideB
-     */
     public int getSideB() {
         return sideB;
     }
 
-    /**
-     * Gets length of Side C
-     * @return sideC
-     */
     public int getSideC() {
         return sideC;
     }
 
-    // --- Constructors ---
-
     /**
-     * Creates a triangle with each side set to a given value.
-     * 
-     * @param a length of side A
-     * @param b length of side B
-     * @param c length of side C
+     * Sets all three side lengths.
      */
-    public Triangle(int a, int b, int c) {
-        sideA = Math.abs(a);
-        sideB = Math.abs(b);
-        sideC = Math.abs(c);
+    public void setSides(int sideA, int sideB, int sideC) {
+        this.sideA = Math.abs(sideA);
+        this.sideB = Math.abs(sideB);
+        this.sideC = Math.abs(sideC);
     }
 
     /**
-     * Creates an equilateral triangle with all sides set to the given length.
-     * 
-     * @param length the length of side A, B and C
+     * Sets the first two sides to the same length
+     * and the third side to another length.
      */
-    public Triangle(int length) {
-        sideA = sideB = sideC = Math.abs(length);
+    public void setSides(int length, int other) {
+        this.sideA = Math.abs(length);
+        this.sideB = Math.abs(length);
+        this.sideC = Math.abs(other);
     }
 
     /**
-     * Creates an equilateral triangle with all sides set to 1.
+     * Sets all three sides to the same length.
      */
-    public Triangle() {
-        sideA = sideB = sideC = 1;
+    public void setSides(int length) {
+        int absoluteLength = Math.abs(length);
+
+        this.sideA = absoluteLength;
+        this.sideB = absoluteLength;
+        this.sideC = absoluteLength;
+    }
+
+    /**
+     * Checks whether all three sides are equal.
+     */
+    public boolean isEquilateral() {
+        return sideA == sideB && sideB == sideC;
+    }
+
+    /**
+     * Checks whether exactly two sides are equal.
+     */
+    public boolean isIsosceles() {
+        return (sideA == sideB && sideA != sideC)
+                || (sideA == sideC && sideA != sideB)
+                || (sideB == sideC && sideB != sideA);
+    }
+
+    /**
+     * Checks whether all three sides are different.
+     */
+    public boolean isScalene() {
+        return sideA != sideB
+                && sideA != sideC
+                && sideB != sideC;
+    }
+
+    /**
+     * Calculates the perimeter of the triangle.
+     *
+     * @return sum of all three sides
+     */
+    public int getPerimeter() {
+        return sideA + sideB + sideC;
+    }
+
+    /**
+     * Calculates the average side length.
+     *
+     * @return average length of the three sides
+     */
+    public int getAverageLength() {
+        return (sideA + sideB + sideC) / 3;
+    }
+
+    /**
+     * Creates an independent copy of this triangle.
+     *
+     * @return a new Triangle with the same side lengths
+     */
+    public Triangle copy() {
+        return new Triangle(sideA, sideB, sideC);
     }
 }
